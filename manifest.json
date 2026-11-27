@@ -1,7 +1,7 @@
 {
   "name": "FootQuiz - Expert du Football",
   "short_name": "FootQuiz",
-  "description": "Teste tes connaissances sur le football, la Coupe du monde et les légendes du ballon rond.",
+  "description": "Teste tes connaissances sur le football, les coupes du monde et les legendes du ballon rond.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
@@ -11,14 +11,14 @@
   "lang": "fr",
   "icons": [
     {
-      "src": "https://cdn.jsdelivr.net/gh/Ismael88938264-del/quiz-football@main/icon-192.png",
+      "src": "https://cdn.jsdelivr.net/gh/Ismael88938264-del/quiz-football@main/1795796427696.jpg",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/jpeg"
     },
     {
-      "src": "https://cdn.jsdelivr.net/gh/Ismael88938264-del/quiz-football@main/icon-512.png",
+      "src": "https://cdn.jsdelivr.net/gh/Ismael88938264-del/quiz-football@main/1795796318618.jpg",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/jpeg"
     }
   ]
 }

@@ -1,0 +1,24 @@
+{
+  "name": "FootQuiz - Expert du Football",
+  "short_name": "FootQuiz",
+  "description": "Teste tes connaissances sur le football, la Coupe du monde et les légendes du ballon rond.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b2415",
+  "theme_color": "#16a34a",
+  "lang": "fr",
+  "icons": [
+    {
+      "src": "https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/26bd.png",
+      "sizes": "72x72",
+      "type": "image/png"
+    },
+    {
+      "src": "https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/144x144/26bd.png",
+      "sizes": "144x144",
+      "type": "image/png"
+    }
+  ]
+}

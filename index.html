@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FootQuiz — Teste tes connaissances foot</title>
+  <style>
+    :root {
+      --bg: #07130d;
+      --card: #0f2419;
+      --card-2: #163424;
+      --green: #16a34a;
+      --green-bright: #22c55e;
+      --gold: #facc15;
+      --red: #ef4444;
+      --text: #f0fdf4;
+      --muted: #9ca3af;
+      --border: rgba(255, 255, 255, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #133824 0%, var(--bg) 65%);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 480px;
+      background: rgba(15, 36, 25, 0.95);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      gap: 10px;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 1.1rem;
+      letter-spacing: 0.3px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    h1 {
+      font-size: 1.55rem;
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+
+    p.lead {
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.5;
+      margin-bottom: 18px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .stat-box {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .stat-value {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--green-bright), var(--green));
+      color: #052e16;
+    }
+
+    .btn-secondary {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      margin-top: 10px;
+    }
+
+    .progress-wrap {
+      margin-bottom: 14px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .timer {
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    .progress-bar {
+      height: 8px;
+      background: var(--card-2);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--green-bright);
+      transition: width 0.25s ease;
+    }
+
+    .question-text {
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1.4;
+      margin-bottom: 16px;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 14px;
+      font-size: 0.96rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--green-bright);
+    }
+
+    .option-btn.correct {
+      background: rgba(34, 197, 94, 0.2);
+      border-color: var(--green-bright);
+      color: #dcfce7;
+    }
+
+    .option-btn.wrong {
+      background: rgba(239, 68, 68, 0.2);
+      border-color: var(--red);
+      color: #fee2e2;
+    }
+
+    .feedback-box {
+      margin-top: 14px;
+      background: var(--card-2);
+      border-left: 4px solid var(--gold);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 0.9rem;
+      line-height: 1.45;
+      color: #e5e7eb;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .score-big {
+      font-size: 2.3rem;
+      font-weight: 900;
+      color: var(--gold);
+      text-align: center;
+      margin: 8px 0;
+    }
+
+    .rank-label {
+      text-align: center;
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: var(--green-bright);
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="topbar">
+      <div class="brand">⚽ FootQuiz</div>
+      <div class="badge" id="bestBadge">Record : 0/8</div>
+    </div>
+
+    <!-- Écran d'accueil -->
+    <section id="startScreen">
+      <h1>Es-tu un vrai expert du football ?</h1>
+      <p class="lead">
+        Réponds à 8 questions sur l'histoire du football, la Coupe du monde et les légendes du ballon rond. 15 secondes par question !
+      </p>
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-label">Questions</div>
+          <div class="stat-value">8 manches</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Chrono</div>
+          <div class="stat-value">15 sec / quest.</div>
+        </div>
+      </div>
+      <button class="btn btn-primary" id="startBtn">Démarrer le quiz</button>
+    </section>
+
+    <!-- Écran de jeu -->
+    <section id="quizScreen" class="hidden">
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span id="qCounter">Question 1 / 8</span>
+          <span class="timer" id="timerText">⏱ 15s</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+
+      <div class="question-text" id="questionText"></div>
+      <div class="options" id="optionsList"></div>
+      <div class="feedback-box hidden" id="feedbackBox"></div>
+      <button class="btn btn-secondary hidden" id="nextBtn">Question suivante</button>
+    </section>
+
+    <!-- Écran de résultat -->
+    <section id="resultScreen" class="hidden">
+      <h1 style="text-align:center;">Match terminé !</h1>
+      <div class="score-big" id="finalScore">0 / 8</div>
+      <div class="rank-label" id="rankLabel">Niveau : Amateur</div>
+      <p class="lead" id="summaryText" style="text-align:center;"></p>
+      <button class="btn btn-primary" id="shareBtn">Partager mon score</button>
+      <button class="btn btn-secondary" id="restartBtn">Rejouer</button>
+    </section>
+  </div>
+
+  <script>
+    const QUESTIONS = [
+      {
+        q: "Quel pays a remporté le plus de Coupes du monde de la FIFA ?",
+        options: ["Allemagne", "Brésil", "Argentine", "Italie"],
+        answer: 1,
+        info: "Le Brésil détient le record avec 5 Coupes du monde (1958, 1962, 1970, 1994 et 2002)."
+      },
+      {
+        q: "Combien de joueurs composent une équipe de football sur le terrain au coup d'envoi ?",
+        options: ["10", "11", "12", "9"],
+        answer: 1,
+        info: "Chaque équipe aligne 11 joueurs sur le terrain, gardien de but inclus."
+      },
+      {
+        q: "Quelle compétition européenne réunit les meilleurs clubs du continent chaque saison ?",
+        options: ["La Copa América", "La Ligue des champions de l'UEFA", "La Gold Cup", "La Coupe des Confédérations"],
+        answer: 1,
+        info: "La Ligue des champions de l'UEFA (Champions League) est la compétition majeure de clubs en Europe."
+      },
+      {
+        q: "En quelle année a eu lieu la toute première Coupe du monde de football ?",
+        options: ["1926", "1930", "1934", "1950"],
+        answer: 1,
+        info: "La première Coupe du monde s'est déroulée en 1930 en Uruguay, qui a remporté le tournoi."
+      },
+      {
+        q: "Quelle est la durée réglementaire d'un match de football (hors arrêts de jeu) ?",
+        options: ["80 minutes", "90 minutes", "100 minutes", "75 minutes"],
+        answer: 1,
+        info: "Un match standard dure 90 minutes, divisées en deux mi-temps de 45 minutes."
+      },
+      {
+        q: "Quel pays africain a atteint les demi-finales de la Coupe du monde en 2022 ?",
+        options: ["Sénégal", "Cameroun", "Maroc", "Ghana"],
+        answer: 2,
+        info: "Le Maroc est devenu en 2022 la première nation africaine et arabe à atteindre le dernier carré du Mondial."
+      },
+      {
+        q: "De quelle couleur est le carton qui entraîne l'expulsion immédiate d'un joueur ?",
+        options: ["Jaune", "Orange", "Rouge", "Bleu"],
+        answer: 2,
+        info: "Un carton rouge direct (ou deux cartons jaunes dans le même match) entraîne l'expulsion."
+      },
+      {
+        q: "Sur quelle partie du terrain un joueur ne peut-il PAS être hors-jeu ?",
+        options: ["Dans la moitié de terrain adverse", "Dans sa propre moitié de terrain", "Près de la surface adverse", "Entre les deux surfaces"],
+        answer: 1,
+        info: "Un joueur ne peut jamais être signalé hors-jeu s'il se trouve dans sa propre moitié de terrain."
+      }
+    ];
+
+    const STORAGE_KEY = "footquiz_best_score";
+    let currentIndex = 0;
+    let score = 0;
+    let timeLeft = 15;
+    let timerId = null;
+    let answered = false;
+
+    const startScreen = document.getElementById("startScreen");
+    const quizScreen = document.getElementById("quizScreen");
+    const resultScreen = document.getElementById("resultScreen");
+    const bestBadge = document.getElementById("bestBadge");
+    const startBtn = document.getElementById("startBtn");
+    const qCounter = document.getElementById("qCounter");
+    const timerText = document.getElementById("timerText");
+    const progressFill = document.getElementById("progressFill");
+    const questionText = document.getElementById("questionText");
+    const optionsList = document.getElementById("optionsList");
+    const feedbackBox = document.getElementById("feedbackBox");
+    const nextBtn = document.getElementById("nextBtn");
+    const finalScore = document.getElementById("finalScore");
+    const rankLabel = document.getElementById("rankLabel");
+    const summaryText = document.getElementById("summaryText");
+    const shareBtn = document.getElementById("shareBtn");
+    const restartBtn = document.getElementById("restartBtn");
+
+    function updateBestBadge() {
+      const best = Number(localStorage.getItem(STORAGE_KEY) || 0);
+      bestBadge.textContent = `Record : ${best}/${QUESTIONS.length}`;
+    }
+
+    function startQuiz() {
+      currentIndex = 0;
+      score = 0;
+      startScreen.classList.add("hidden");
+      resultScreen.classList.add("hidden");
+      quizScreen.classList.remove("hidden");
+      loadQuestion();
+    }
+
+    function startTimer() {
+      clearInterval(timerId);
+      timeLeft = 15;
+      timerText.textContent = `⏱ ${timeLeft}s`;
+      timerId = setInterval(() => {
+        timeLeft -= 1;
+        timerText.textContent = `⏱ ${timeLeft}s`;
+        if (timeLeft <= 0) {
+          clearInterval(timerId);
+          handleTimeout();
+        }
+      }, 1000);
+    }
+
+    function loadQuestion() {
+      answered = false;
+      feedbackBox.classList.add("hidden");
+      nextBtn.classList.add("hidden");
+      optionsList.innerHTML = "";
+
+      const item = QUESTIONS[currentIndex];
+      qCounter.textContent = `Question ${currentIndex + 1} / ${QUESTIONS.length}`;
+      progressFill.style.width = `${(currentIndex / QUESTIONS.length) * 100}%`;
+      questionText.textContent = item.q;
+
+      item.options.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.textContent = opt;
+        btn.addEventListener("click", () => selectAnswer(idx, btn));
+        optionsList.appendChild(btn);
+      });
+
+      nextBtn.textContent =
+        currentIndex === QUESTIONS.length - 1 ? "Voir mon score" : "Question suivante";
+
+      startTimer();
+    }
+
+    function selectAnswer(selectedIdx, btnClicked) {
+      if (answered) return;
+      answered = true;
+      clearInterval(timerId);
+
+      const item = QUESTIONS[currentIndex];
+      const allButtons = optionsList.querySelectorAll(".option-btn");
+      allButtons.forEach((b) => (b.disabled = true));
+
+      if (selectedIdx === item.answer) {
+        score += 1;
+        btnClicked.classList.add("correct");
+        feedbackBox.innerHTML = `<strong>Bonne réponse !</strong> ${item.info}`;
+      } else {
+        btnClicked.classList.add("wrong");
+        allButtons[item.answer].classList.add("correct");
+        feedbackBox.innerHTML = `<strong>Pas tout à fait.</strong> ${item.info}`;
+      }
+
+      feedbackBox.classList.remove("hidden");
+      nextBtn.classList.remove("hidden");
+    }
+
+    function handleTimeout() {
+      if (answered) return;
+      answered = true;
+      const item = QUESTIONS[currentIndex];
+      const allButtons = optionsList.querySelectorAll(".option-btn");
+      allButtons.forEach((b) => (b.disabled = true));
+      allButtons[item.answer].classList.add("correct");
+      feedbackBox.innerHTML = `<strong>Temps écoulé !</strong> ${item.info}`;
+      feedbackBox.classList.remove("hidden");
+      nextBtn.classList.remove("hidden");
+    }
+
+    function goNext() {
+      currentIndex += 1;
+      if (currentIndex < QUESTIONS.length) {
+        loadQuestion();
+      } else {
+        showResults();
+      }
+    }
+
+    function getRank(s) {
+      if (s >= 7) return "Légende du ballon rond 🏆";
+      if (s >= 5) return "Titulaire indiscutable ⚽";
+      if (s >= 3) return "Remplaçant prometteur 👟";
+      return "Échauffement sur le banc 🌱";
+    }
+
+    function showResults() {
+      progressFill.style.width = "100%";
+      quizScreen.classList.add("hidden");
+      resultScreen.classList.remove("hidden");
+
+      const prevBest = Number(localStorage.getItem(STORAGE_KEY) || 0);
+      if (score > prevBest) {
+        localStorage.setItem(STORAGE_KEY, String(score));
+      }
+      updateBestBadge();
+
+      finalScore.textContent = `${score} / ${QUESTIONS.length}`;
+      rankLabel.textContent = getRank(score);
+      summaryText.textContent =
+        score >= 5
+          ? "Beau match ! Tu maîtrises bien les bases du football."
+          : "Bon entraînement ! Rejoue pour battre ton record.";
+    }
+
+    async function shareScore() {
+      const text = `⚽ J'ai obtenu ${score}/${QUESTIONS.length} sur FootQuiz ! Essaie de battre mon score : ${window.location.href}`;
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: "FootQuiz", text });
+          return;
+        } catch (_) {}
+      }
+      if (navigator.clipboard) {
+        await navigator.clipboard.writeText(text);
+        shareBtn.textContent = "Score copié !";
+        setTimeout(() => (shareBtn.textContent = "Partager mon score"), 2000);
+      }
+    }
+
+    startBtn.addEventListener("click", startQuiz);
+    nextBtn.addEventListener("click", goNext);
+    restartBtn.addEventListener("click", startQuiz);
+    shareBtn.addEventListener("click", shareScore);
+
+    updateBestBadge();
+  </script>
+</body>
+  </html>
+      

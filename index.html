@@ -302,55 +302,37 @@
 
   <script>
     const QUESTIONS = [
-      {
-        q: "Quel pays a remporté le plus de Coupes du monde de la FIFA ?",
-        options: ["Allemagne", "Brésil", "Argentine", "Italie"],
-        answer: 1,
-        info: "Le Brésil détient le record avec 5 Coupes du monde (1958, 1962, 1970, 1994 et 2002)."
-      },
-      {
-        q: "Combien de joueurs composent une équipe de football sur le terrain au coup d'envoi ?",
-        options: ["10", "11", "12", "9"],
-        answer: 1,
-        info: "Chaque équipe aligne 11 joueurs sur le terrain, gardien de but inclus."
-      },
-      {
-        q: "Quelle compétition européenne réunit les meilleurs clubs du continent chaque saison ?",
-        options: ["La Copa América", "La Ligue des champions de l'UEFA", "La Gold Cup", "La Coupe des Confédérations"],
-        answer: 1,
-        info: "La Ligue des champions de l'UEFA (Champions League) est la compétition majeure de clubs en Europe."
-      },
-      {
-        q: "En quelle année a eu lieu la toute première Coupe du monde de football ?",
-        options: ["1926", "1930", "1934", "1950"],
-        answer: 1,
-        info: "La première Coupe du monde s'est déroulée en 1930 en Uruguay, qui a remporté le tournoi."
-      },
-      {
-        q: "Quelle est la durée réglementaire d'un match de football (hors arrêts de jeu) ?",
-        options: ["80 minutes", "90 minutes", "100 minutes", "75 minutes"],
-        answer: 1,
-        info: "Un match standard dure 90 minutes, divisées en deux mi-temps de 45 minutes."
-      },
-      {
-        q: "Quel pays africain a atteint les demi-finales de la Coupe du monde en 2022 ?",
-        options: ["Sénégal", "Cameroun", "Maroc", "Ghana"],
-        answer: 2,
-        info: "Le Maroc est devenu en 2022 la première nation africaine et arabe à atteindre le dernier carré du Mondial."
-      },
-      {
-        q: "De quelle couleur est le carton qui entraîne l'expulsion immédiate d'un joueur ?",
-        options: ["Jaune", "Orange", "Rouge", "Bleu"],
-        answer: 2,
-        info: "Un carton rouge direct (ou deux cartons jaunes dans le même match) entraîne l'expulsion."
-      },
-      {
-        q: "Sur quelle partie du terrain un joueur ne peut-il PAS être hors-jeu ?",
-        options: ["Dans la moitié de terrain adverse", "Dans sa propre moitié de terrain", "Près de la surface adverse", "Entre les deux surfaces"],
-        answer: 1,
-        info: "Un joueur ne peut jamais être signalé hors-jeu s'il se trouve dans sa propre moitié de terrain."
-      },
-        {
+  {
+    q: "Quel pays a remporté le plus de Coupes du monde de football ?",
+    options: ["Allemagne", "Brésil", "Argentine", "Italie"],
+    answer: 1,
+    info: "Le Brésil détient le record avec 5 titres mondiaux."
+  },
+  {
+    q: "Combien de joueurs composent une équipe de football sur le terrain ?",
+    options: ["10", "11", "12", "9"],
+    answer: 1,
+    info: "Chaque équipe aligne 11 joueurs sur le terrain, gardien inclus."
+  },
+  {
+    q: "Quelle compétition européenne réunit les meilleurs clubs du continent ?",
+    options: ["Ligue Europa", "Ligue des champions", "Supercoupe de l'UEFA", "Ligue Conférence"],
+    answer: 1,
+    info: "La Ligue des champions est la compétition de clubs la plus prestigieuse en Europe."
+  },
+  {
+    q: "Quelle sanction entraîne l'expulsion immédiate d'un joueur ?",
+    options: ["Carton jaune", "Carton vert", "Carton rouge", "Coup franc direct"],
+    answer: 2,
+    info: "Un carton rouge direct (ou deux cartons jaunes) entraîne l'expulsion."
+  },
+  {
+    q: "Sur quelle partie du terrain un joueur ne peut-il jamais être signalé hors-jeu ?",
+    options: ["Dans la moitié de terrain adverse", "Dans sa propre moitié de terrain", "Sur un corner", "Sur une touche"],
+    answer: 1,
+    info: "Un joueur ne peut jamais être signalé hors-jeu dans sa propre moitié de terrain."
+  },
+  {
     q: "Quel club détient le record du plus grand nombre de Ligues des champions remportées ?",
     options: ["Real Madrid", "AC Milan", "Bayern Munich", "Liverpool"],
     answer: 0,
@@ -376,9 +358,12 @@
   },
   {
     q: "Quel entraîneur a remporté le plus de Ligues des champions au cours de sa carrière ?",
-    options: ["Zinedine Zidane", "Pep Guardiola", "Alex Ferguson", 
-    ];
-
+    options: ["Zinedine Zidane", "Pep Guardiola", "Alex Ferguson", "Carlo Ancelotti"],
+    answer: 3,
+    info: "Carlo Ancelotti est le coach le plus titré en Ligue des champions."
+  }
+];
+      
     const STORAGE_KEY = "footquiz_best_score";
     let currentIndex = 0;
     let score = 0;

@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>FootQuiz — Teste tes connaissances foot</title>
+ <link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#16a34a">
   <style>
     :root {
       --bg: #07130d;
@@ -519,7 +521,15 @@
     shareBtn.addEventListener("click", shareScore);
 
     updateBestBadge();
-  </script>
+ <script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('/sw.js').catch((err) => {
+        console.log('Erreur Service Worker :', err);
+      });
+    });
+  }
+</script>
 </body>
   </html>
       
